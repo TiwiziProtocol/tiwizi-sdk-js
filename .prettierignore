@@ -1,0 +1,7 @@
+node_modules/**
+dist/**
+package-lock.json
+artifacts/**
+.artifacts-verify/**
+# byte-pinned copies of the frozen specification artifacts (see spec/SPEC_PIN.json)
+spec/v0.1/**

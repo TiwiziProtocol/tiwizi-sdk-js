@@ -1,0 +1,17 @@
+{
+  "references": [
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/verifier"
+    },
+    {
+      "path": "packages/issuer"
+    },
+    {
+      "path": "packages/sdk"
+    }
+  ],
+  "files": []
+}

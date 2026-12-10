@@ -1,0 +1,27 @@
+version = 1
+SPDX-PackageName = "Tiwizi Protocol"
+SPDX-PackageSupplier = "Jawad Benhammou"
+SPDX-PackageDownloadLocation = "https://github.com/TiwiziProtocol"
+
+# Default for every file not matched by a later annotation (later annotations take precedence).
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Jawad Benhammou"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Third-party file: not covered by the project licence.
+
+[[annotations]]
+path = "examples/support/did-v1.jsonld"
+precedence = "override"
+SPDX-FileCopyrightText = "W3C DID Working Group contributors (did-context package)"
+SPDX-License-Identifier = "W3C-20150513"
+
+# Third-party file: not covered by the project licence.
+
+[[annotations]]
+path = "examples/support/did-context-LICENSE.md"
+precedence = "override"
+SPDX-FileCopyrightText = "Digital Bazaar, Inc. and W3C DID Working Group contributors"
+SPDX-License-Identifier = "W3C-20150513 AND BSD-3-Clause"

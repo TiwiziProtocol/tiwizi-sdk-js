@@ -1,0 +1,76 @@
+name: SDK checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (git only; the organisation allows no third-party actions)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --no-tags origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Node.js 24 (pinned, checksum-verified)
+        run: bash .github/ci/tools.sh node
+      - run: npm ci --ignore-scripts
+      - name: Vendored specification artifacts match the pinned tiwizi-spec commit
+        run: npm run check:spec
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Unit tests (76)
+        run: npm test
+      - run: npm run poc > /dev/null
+      - run: npm run demo:issuance
+      - run: npm run demo:correction
+      - run: npm run demo:resolver
+      - run: npm run demo:key-rotation
+      - run: npm run demo:lifecycle
+      - run: npm run pack:check
+      - run: npm run license:check
+      - name: SDK consumer from packed tarballs (17)
+        run: npm run test:consumer
+      - name: Repository Markdown internal links
+        run: npm run check:links
+      - run: node --input-type=module -e "import '@volunteer-protocol/core'; import '@volunteer-protocol/core/schema'; import '@volunteer-protocol/issuer'; import '@volunteer-protocol/issuer/service'; import '@volunteer-protocol/issuer/sqlite'; import '@volunteer-protocol/verifier'; import '@volunteer-protocol/verifier/verify'; import '@volunteer-protocol/sdk'; console.log('exports ok')"
+      - run: npm audit --audit-level=high
+  artifacts:
+    # The verified package artifacts that downstream repositories vendor. The PROVENANCE.json printed here
+    # must match the content digests recorded in each consumer's vendor/tiwizi-sdk-js/PROVENANCE.json.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (git only; the organisation allows no third-party actions)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --no-tags origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Node.js 24 (pinned, checksum-verified)
+        run: bash .github/ci/tools.sh node
+      - run: npm ci --ignore-scripts
+      - run: npm run artifacts
+      - run: cat artifacts/PROVENANCE.json
+      - name: Artifact content digests in the job summary (consumers vendor tarballs with these digests)
+        run: |
+          { echo '### Built SDK artifacts'; echo '```json'; cat artifacts/PROVENANCE.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (git only; the organisation allows no third-party actions)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --no-tags origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: gitleaks 8.24.3 (pinned, checksum-verified)
+        run: bash .github/ci/tools.sh gitleaks
+      - name: Secret scan of the full history
+        run: gitleaks git --redact --exit-code 1

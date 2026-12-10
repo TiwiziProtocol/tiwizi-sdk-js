@@ -1,0 +1,59 @@
+{
+  "w3c": {
+    "vc-data-model-2.0": "https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/",
+    "vc-data-integrity-1.0": "https://www.w3.org/TR/2025/REC-vc-data-integrity-20250515/",
+    "vc-di-eddsa-1.0": "https://www.w3.org/TR/2025/REC-vc-di-eddsa-20250515/",
+    "vc-bitstring-status-list-1.0": "https://www.w3.org/TR/2025/REC-vc-bitstring-status-list-20250515/",
+    "json-ld-1.1": "https://www.w3.org/TR/json-ld11/",
+    "rdf-canon-1.0": "https://www.w3.org/TR/rdf-canon/",
+    "rfc3339": "https://datatracker.ietf.org/doc/html/rfc3339"
+  },
+  "vectors": [
+    {
+      "id": "w3c-vc-2.0-minimal",
+      "type": "VerifiableCredential",
+      "issuer": "https://example.org/issuer",
+      "validFrom": "2025-01-01T00:00:00Z",
+      "credentialSubject": { "id": "urn:uuid:subject" },
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-rdfc-2022",
+        "proofPurpose": "assertionMethod"
+      }
+    },
+    {
+      "id": "w3c-bitstring-entry",
+      "type": "BitstringStatusListEntry",
+      "statusPurpose": "revocation",
+      "statusListIndex": "0",
+      "statusListCredential": "https://example.org/status"
+    },
+    {
+      "id": "w3c-eddsa-proof",
+      "cryptosuite": "eddsa-rdfc-2022",
+      "proofPurpose": "assertionMethod",
+      "verificationMethod": "https://example.org/key#1"
+    }
+  ],
+  "rfc3339": {
+    "valid": [
+      "2025-01-01T00:00:00Z",
+      "2025-01-01T00:00:00.123Z",
+      "2025-01-01T00:00:00+00:00",
+      "2025-01-01T00:00:00-05:00",
+      "2025-12-31T23:59:59.999Z"
+    ],
+    "invalid": [
+      "2025-01-01",
+      "2025-01-01T00:00:00",
+      "2025-01-01T00:00:00Z ",
+      " 2025-01-01T00:00:00Z",
+      "2025-13-01T00:00:00Z",
+      "2025-01-32T00:00:00Z",
+      "2025-01-01T24:00:00Z",
+      "2025-01-01T00:60:00Z",
+      "2025-02-30T00:00:00Z",
+      "2024-02-30T00:00:00Z"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+# Extends the built-in rules. No key-material exceptions: this repository holds no identified synthetic key
+# fixtures. (The two documented exceptions of the original configuration apply only to
+# tiwizi-conformance, which holds the portable-vector test seeds and the W3C Appendix B examples.)
+title = "Tiwizi gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "spec/SPEC_PIN.json records the SHA-256 digest of each pinned tiwizi-spec file. The generic-api-key rule reads such a line (a key ending in schema.json) as a credential. Exempt: only lines of exactly that shape, a quoted v0.1/ specification path followed by 64 lowercase hex characters."
+regexTarget = "line"
+regexes = [
+  '''^\s*"v0\.1/[A-Za-z0-9._/-]+": "[0-9a-f]{64}",?$''',
+]
